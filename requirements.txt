@@ -1,0 +1,8 @@
+numpy>=1.26,<3
+pandas>=2.2,<4
+matplotlib>=3.9,<4
+seaborn>=0.13.2,<0.14
+plotly>=6,<7
+scikit-learn>=1.4,<2
+nbformat>=5.9,<6
+ipykernel>=6
