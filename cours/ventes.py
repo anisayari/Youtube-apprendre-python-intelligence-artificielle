@@ -5,12 +5,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.impute import SimpleImputer
-from sklearn.metrics import mean_absolute_error, root_mean_squared_error
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import OneHotEncoder
 
 RACINE = Path(__file__).resolve().parents[1]
 DONNEES = RACINE / "#10 - 2eme Projet - Ventes immobilières/df_marseille_dvf.csv"
@@ -36,7 +30,18 @@ CHAMPS = [
 
 def lire(chemin=DONNEES):
     """Le fichier du cours utilise la barre verticale et des virgules décimales."""
-    return pd.read_csv(chemin, sep="|", low_memory=False)
+    return pd.read_csv(
+        chemin,
+        sep="|",
+        low_memory=False,
+        # Garder les zéros initiaux et les codes de section comme NA.
+        dtype={
+            nom: str
+            for nom in ("Code postal", "Prefixe de section", "Section", "No plan")
+        },
+        keep_default_na=False,
+        na_values=[""],
+    )
 
 
 def nombre(colonne):
@@ -102,6 +107,13 @@ def separer(df):
 
 
 def foret():
+    # L’extraction seule ne charge pas les bibliothèques de modélisation.
+    from sklearn.compose import ColumnTransformer
+    from sklearn.ensemble import RandomForestRegressor
+    from sklearn.impute import SimpleImputer
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import OneHotEncoder
+
     transformation = ColumnTransformer(
         [
             (
@@ -121,6 +133,8 @@ def foret():
 
 
 def erreurs(observe, predit):
+    from sklearn.metrics import mean_absolute_error, root_mean_squared_error
+
     return {
         "MAE (€)": mean_absolute_error(observe, predit),
         "RMSE (€)": root_mean_squared_error(observe, predit),

@@ -41,6 +41,19 @@ Le [chapitre 3 historique](https://www.youtube.com/watch?v=n4q5tvxnNlU) et son [
 - Les chapitres 8 et 9 utilisent les CSV déjà livrés avec le cours. Pour les deux figures interactives du chapitre 8, ouvrez le carnet dans un environnement compatible avec le rendu Plotly. Vous pouvez aussi enregistrer une figure autonome avec `nuage.write_html('nuage.html', include_plotlyjs=True)` puis ouvrir le fichier local.
 - Le chapitre 10 utilise l’extrait historique des [Demandes de valeurs foncières](https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres/) de Marseille, de 2015 à 2019. Le fichier est séparé par `|`. Les filtres et la limite des ventes portant sur plusieurs logements sont expliqués dans le projet. Les montants estimés ne constituent pas une expertise immobilière.
 
+## Préparer un autre extrait immobilier
+
+Le fichier du chapitre 10 suffit pour les exercices. Pour extraire les lignes des seize arrondissements depuis plusieurs fichiers DVF historiques locaux, utilisez par exemple cette commande à la racine du dépôt.
+
+```bash
+python -m cours.extraction valeursfoncieres-2018.txt valeursfoncieres-2019.txt --sortie sorties/marseille_local.csv --taille-bloc 50000
+python -m cours.ventes sorties/marseille_local.csv
+```
+
+Les fichiers sources doivent avoir les mêmes colonnes, même si leur ordre varie. Le format attendu est du texte UTF-8 séparé par `|`. La commune est mise en majuscules et les espaces extérieurs sont supprimés. Les zéros initiaux des références cadastrales et la section `NA` sont conservés.
+
+Le programme écrit au fil des blocs. Le nom de sortie apparaît seulement une fois le CSV complet et doit être disponible. Utilisez un répertoire local prenant en charge les liens physiques. Gardez cet extrait privé, car il conserve toutes les colonnes d’origine, y compris les adresses. L’évaluation charge ensuite l’extrait complet en mémoire.
+
 ## Exécuter le projet immobilier sans Jupyter
 
 ```bash
